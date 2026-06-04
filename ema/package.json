@@ -1,0 +1,33 @@
+{
+  "name": "25J-EMA",
+  "version": "1.25.1",
+  "description": "EMA Project Builder",
+  "scripts": {
+    "build": "cd reactnative && npm run build-docs && cd .. && cd api && npm run build-docs && cd .. && node scripts/build-docs-simple.js",
+    "serve": "npm run build && npx http-server docs-html -p 8080 -o",
+    "clean": "rimraf docs-html node_modules reactnative/node_modules reactnative/docs-html api/node_modules api/docs-html api/dist",
+    "install-deps": "npm_config_loglevel=error npm ci && cd reactnative && npm_config_loglevel=error npm ci && cd .. && cd api && npm_config_loglevel=error npm ci",
+    "reactnative:dev": "cd reactnative && npm run auto",
+    "service:dev": "cd api && npm run dev",
+    "dev": "concurrently \"npm run service:dev\" \"npm run reactnative:dev\"",
+    "build-reporter": "npx tsc scripts/integrationAdviceReporter.ts --outDir scripts --esModuleInterop --module commonjs --skipLibCheck",
+    "assess": "npm run install-deps && npm run test",
+    "test": "npm run build-reporter && jest -i",
+    "zip": "powershell -Command \"Remove-Item -Recurse -Force ema -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Name ema; Get-ChildItem -Exclude ema,node_modules -Force | ForEach-Object { Copy-Item $_.FullName -Destination ema -Recurse -Force }; Get-ChildItem -Path ema -Recurse -Directory -Filter node_modules | Remove-Item -Recurse -Force; Compress-Archive -Path ema -DestinationPath 25J-EMA.zip; Remove-Item -Recurse -Force ema\""
+  },
+  "devDependencies": {
+    "@jest/test-result": "^29.7.0",
+    "@jest/types": "^29.5.14",
+    "@types/node": "^25.2.3",
+    "concurrently": "^8.2.2",
+    "fs-extra": "^11.2.0",
+    "http-server": "^14.1.1",
+    "jest-fetch-mock": "^3.0.3",
+    "marked": "^9.1.6",
+    "nodemon": "^3.0.1",
+    "rimraf": "^5.0.5",
+    "jest": "^29.7.0",
+    "jest-expo": "^53.0.5",
+    "typescript": "^5.9.3"
+  }
+}

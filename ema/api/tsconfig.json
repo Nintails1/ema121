@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "strict": true,
+    "declaration": true,
+    "declarationMap": true,
+    "moduleResolution": "node",
+    "types": [
+      "node",
+      "express",
+      "jest"
+    ],
+    "typeRoots": [
+      "./node_modules/@types"
+    ],
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "./dist",
+    "rootDir": "../",
+    "lib": ["ES2020"]
+  },
+  "include": [
+    "app.ts",
+    "swagger.ts", 
+    "libraries/**/*",
+    "test/**/*",
+    "../shared_libraries/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "../node_modules",
+    "../25j_tma02_app_tn/**/*"
+  ]
+}

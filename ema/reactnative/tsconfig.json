@@ -1,0 +1,44 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "target": "es2019",
+    "module": "node16",
+    "jsx": "react",
+    "declaration": true,
+    "declarationMap": true,
+    "importHelpers": false,
+    "downlevelIteration": false,
+    "strict": true,
+    "moduleResolution": "node16",
+    "types": ["jest","node"],
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowJs": true,
+    "checkJs": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "components/*": ["components/*"],
+      "libraries/*": ["libraries/*"]
+    }
+  },
+  "include": ["App.tsx", "libraries", "components", "__tests__", "types"],
+  "exclude": ["node_modules"],
+  "typedocOptions": {
+    "entryPoints": [
+      "App.tsx",
+      "libraries/**/*.ts",
+      "libraries/**/*.tsx",
+      "components/**/*.ts",
+      "components/**/*.tsx"
+    ],
+    "out": "docs",
+    "includeVersion": true,
+    "excludePrivate": true,
+    "excludeInternal": true,
+    "excludeProtected": true
+  }
+}

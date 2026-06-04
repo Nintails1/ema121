@@ -1,0 +1,30 @@
+{
+  "out": "./docs",
+  "name": "Isca Augusta API Documentation",
+  "includeVersion": true,
+  "excludeExternals": true,
+  "excludePrivate": false,
+  "excludeProtected": false,
+  "categorizeByGroup": true,
+  "readme": "none",
+  "theme": "default",
+  "sort": ["source-order"],
+  "kindSortOrder": [
+    "Module",
+    "Namespace", 
+    "Class",
+    "Constructor",
+    "Property",
+    "Method",
+    "Function",
+    "TypeAlias"
+  ],
+  "entryPoints": [
+    "./app.ts",
+    "./libraries/*",
+    "./middleware/*",
+  ],
+  "entryPointStrategy": "expand",
+  "tsconfig": "./tsconfig.json",
+  "exclude": ["**/__tests__/**", "**/*.spec.ts", "**/*.test.ts"]
+}

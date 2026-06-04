@@ -1,0 +1,11 @@
+{
+  "entryPoints": ["App.tsx", "libraries", "libraries/**/*", "components", "components/**/*", "__tests__", "__tests__/**/*"],
+  "entryPointStrategy": "expand",
+  "out": "docs",
+  "tsconfig": "tsconfig.json",
+  "includeVersion": true,
+  "excludePrivate": true,
+  "excludeExternals": true,
+  "excludeNotDocumented": false,
+  "name": "sdk53vite"
+}
